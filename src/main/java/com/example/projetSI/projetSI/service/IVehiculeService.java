@@ -9,4 +9,11 @@ public interface IVehiculeService {
     Vehicule addVehicule(Vehicule vehicule);
     Vehicule modifyVehicule(Vehicule vehicule);
     void removeVehicule(Long vehiculeId);
+
+    // Methode refactorisee appliquant SRP et DIP
+    Vehicule ajouter(Vehicule vehicule);
+
+    // Methode utilisant le patron GoF Strategy et OCP
+    double calculerTarif(Vehicule vehicule, int nombreJours);
+    double calculerTarif(Long vehiculeId, int nombreJours, String typeTarif);
 }
