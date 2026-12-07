@@ -58,4 +58,18 @@ public class EmployeRestController {
             employeService.removeEmploye(targetId);
         }
     }
+
+    // --- Affectation & Désaffectation ---
+
+    @Operation(summary = "Affecter un employé à une agence", description = "Associe un employé existant à une agence existante")
+    @PutMapping("/affecter-agence/{idEmploye}/{idAgence}")
+    public Employe affecterEmployeAAgence(@PathVariable Long idEmploye, @PathVariable Long idAgence) {
+        return employeService.affecterEmployeAAgence(idEmploye, idAgence);
+    }
+
+    @Operation(summary = "Désaffecter un employé de son agence", description = "Supprime le lien entre un employé et son agence")
+    @PutMapping("/desaffecter-agence/{idEmploye}")
+    public Employe desaffecterEmployeDeAgence(@PathVariable Long idEmploye) {
+        return employeService.desaffecterEmployeDeAgence(idEmploye);
+    }
 }

@@ -37,6 +37,18 @@ class TpRecherchesIntegrationTests {
     @Autowired
     private VehiculeRepository vehiculeRepository;
 
+    @Autowired
+    private IEquipementService equipementService;
+
+    @Autowired
+    private IEmployeService employeService;
+
+    @Autowired
+    private IContratService contratService;
+
+    @Autowired
+    private IPaiementService paiementService;
+
     private Agence agenceTunis;
     private Agence agenceSousse;
     private Client client1;
@@ -147,5 +159,64 @@ class TpRecherchesIntegrationTests {
         // countReservationsByClient
         List<Object[]> countRes = reservationService.countReservationsByClient();
         assertFalse(countRes.isEmpty());
+    }
+
+    @Test
+    void testAffectationEtDesaffectation() {
+        // 1. Vehicule <-> Agence
+        Vehicule v = vehiculeService.addVehicule(new Vehicule(null, "100-TN-9000", "Ford", "Fiesta", CategorieVehicule.CITADINE, new BigDecimal("70.00"), StatutVehicule.DISPONIBLE, null, new java.util.ArrayList<>(), new java.util.ArrayList<>(), new java.util.ArrayList<>()));
+        v = vehiculeService.affecterVehiculeAAgence(v.getIdVehicule(), agenceTunis.getIdAgence());
+        assertNotNull(v.getAgence());
+        assertEquals(agenceTunis.getIdAgence(), v.getAgence().getIdAgence());
+
+        v = vehiculeService.desaffecterVehiculeDeAgence(v.getIdVehicule());
+        assertNull(v.getAgence());
+
+        // 2. Vehicule <-> Equipement (ManyToMany)
+        Equipement eq = equipementService.addEquipement(new Equipement(null, "GPS", new java.util.ArrayList<>()));
+        v = vehiculeService.affecterEquipementAVehicule(v.getIdVehicule(), eq.getIdEquipement());
+        assertEquals(1, v.getEquipements().size());
+
+        v = vehiculeService.desaffecterEquipementDeVehicule(v.getIdVehicule(), eq.getIdEquipement());
+        assertTrue(v.getEquipements().isEmpty());
+
+        // 3. Employe <-> Agence
+        Employe emp = employeService.addEmploye(new Employe(null, "Khelifi", "Youssef", RoleEmploye.AGENT, null));
+        emp = employeService.affecterEmployeAAgence(emp.getIdEmploye(), agenceSousse.getIdAgence());
+        assertEquals(agenceSousse.getIdAgence(), emp.getAgence().getIdAgence());
+        emp = employeService.desaffecterEmployeDeAgence(emp.getIdEmploye());
+        assertNull(emp.getAgence());
+
+        // 4. Reservation <-> Client & Vehicule
+        Reservation res = reservationService.addReservation(new Reservation(null, LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 3), StatutReservation.EN_ATTENTE, null, null, null));
+        res = reservationService.affecterReservationAClientEtVehicule(res.getIdReservation(), client1.getIdClient(), v.getIdVehicule());
+        assertNotNull(res.getClient());
+        assertNotNull(res.getVehicule());
+
+        // 5. Contrat <-> Reservation (OneToOne)
+        Contrat contrat = contratService.addContrat(new Contrat(null, LocalDate.of(2026, 12, 1), 140.0, true, null, new java.util.ArrayList<>()));
+        contrat = contratService.affecterContratAReservation(contrat.getIdContrat(), res.getIdReservation());
+        assertEquals(res.getIdReservation(), contrat.getReservation().getIdReservation());
+
+        // 6. Paiement <-> Contrat
+        Paiement paiement = paiementService.addPaiement(new Paiement(null, 140.0, LocalDate.of(2026, 12, 1), ModePaiement.CARTE, null));
+        paiement = paiementService.affecterPaiementAContrat(paiement.getIdPaiement(), contrat.getIdContrat());
+        assertEquals(contrat.getIdContrat(), paiement.getContrat().getIdContrat());
+        paiement = paiementService.desaffecterPaiementDeContrat(paiement.getIdPaiement());
+        assertNull(paiement.getContrat());
+
+        contrat = contratService.desaffecterContratDeReservation(contrat.getIdContrat());
+        assertNull(contrat.getReservation());
+
+        res = reservationService.desaffecterReservation(res.getIdReservation());
+        assertNull(res.getClient());
+        assertNull(res.getVehicule());
+
+        // 7. Maintenance <-> Vehicule
+        Maintenance maint = maintenanceService.addMaintenance(new Maintenance(null, LocalDate.of(2026, 12, 5), LocalDate.of(2026, 12, 6), "Pneus", null));
+        maint = maintenanceService.affecterMaintenanceAVehicule(maint.getIdMaintenance(), v.getIdVehicule());
+        assertEquals(v.getIdVehicule(), maint.getVehicule().getIdVehicule());
+        maint = maintenanceService.desaffecterMaintenanceDeVehicule(maint.getIdMaintenance());
+        assertNull(maint.getVehicule());
     }
 }

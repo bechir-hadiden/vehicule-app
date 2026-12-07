@@ -58,4 +58,18 @@ public class ContratRestController {
             contratService.removeContrat(targetId);
         }
     }
+
+    // --- Affectation & Désaffectation ---
+
+    @Operation(summary = "Affecter un contrat à une réservation (OneToOne)", description = "Associe un contrat existant à une réservation existante")
+    @PutMapping("/affecter-reservation/{idContrat}/{idReservation}")
+    public Contrat affecterContratAReservation(@PathVariable Long idContrat, @PathVariable Long idReservation) {
+        return contratService.affecterContratAReservation(idContrat, idReservation);
+    }
+
+    @Operation(summary = "Désaffecter un contrat de sa réservation", description = "Supprime le lien entre un contrat et sa réservation")
+    @PutMapping("/desaffecter-reservation/{idContrat}")
+    public Contrat desaffecterContratDeReservation(@PathVariable Long idContrat) {
+        return contratService.desaffecterContratDeReservation(idContrat);
+    }
 }

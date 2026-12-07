@@ -39,4 +39,10 @@ public interface IVehiculeService {
     // TP 2 - Requêtes JPQL
     List<Vehicule> getVehiculesByAgence(Long idAgence);
     List<Object[]> countVehiculesByAgence();
+
+    // Affectation et Désaffectation
+    Vehicule affecterVehiculeAAgence(Long idVehicule, Long idAgence);
+    Vehicule desaffecterVehiculeDeAgence(Long idVehicule);
+    Vehicule affecterEquipementAVehicule(Long idVehicule, Long idEquipement);
+    Vehicule desaffecterEquipementDeVehicule(Long idVehicule, Long idEquipement);
 }

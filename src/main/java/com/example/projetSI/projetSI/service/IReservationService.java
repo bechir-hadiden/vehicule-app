@@ -19,4 +19,8 @@ public interface IReservationService {
     // TP 2 - Requêtes JPQL
     List<Reservation> getReservationsByClient(Long idClient);
     List<Object[]> countReservationsByClient();
+
+    // Affectation et Désaffectation
+    Reservation affecterReservationAClientEtVehicule(Long idReservation, Long idClient, Long idVehicule);
+    Reservation desaffecterReservation(Long idReservation);
 }

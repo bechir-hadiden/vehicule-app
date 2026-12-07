@@ -1,9 +1,14 @@
 package com.example.projetSI.projetSI.service;
 
+import com.example.projetSI.projetSI.domain.Client;
 import com.example.projetSI.projetSI.domain.Reservation;
+import com.example.projetSI.projetSI.domain.Vehicule;
+import com.example.projetSI.projetSI.repository.ClientRepository;
 import com.example.projetSI.projetSI.repository.ReservationRepository;
+import com.example.projetSI.projetSI.repository.VehiculeRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,6 +18,8 @@ import java.util.List;
 public class ReservationServiceImpl implements IReservationService {
 
     private final ReservationRepository reservationRepository;
+    private final ClientRepository clientRepository;
+    private final VehiculeRepository vehiculeRepository;
 
     @Override
     public List<Reservation> retrieveAllReservations() {
@@ -57,5 +64,29 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<Object[]> countReservationsByClient() {
         return reservationRepository.countReservationsByClient();
+    }
+
+    @Override
+    @Transactional
+    public Reservation affecterReservationAClientEtVehicule(Long idReservation, Long idClient, Long idVehicule) {
+        Reservation reservation = reservationRepository.findById(idReservation)
+                .orElseThrow(() -> new IllegalArgumentException("Réservation introuvable : " + idReservation));
+        Client client = clientRepository.findById(idClient)
+                .orElseThrow(() -> new IllegalArgumentException("Client introuvable : " + idClient));
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new IllegalArgumentException("Véhicule introuvable : " + idVehicule));
+        reservation.setClient(client);
+        reservation.setVehicule(vehicule);
+        return reservationRepository.save(reservation);
+    }
+
+    @Override
+    @Transactional
+    public Reservation desaffecterReservation(Long idReservation) {
+        Reservation reservation = reservationRepository.findById(idReservation)
+                .orElseThrow(() -> new IllegalArgumentException("Réservation introuvable : " + idReservation));
+        reservation.setClient(null);
+        reservation.setVehicule(null);
+        return reservationRepository.save(reservation);
     }
 }

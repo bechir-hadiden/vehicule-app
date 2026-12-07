@@ -90,4 +90,21 @@ public class ReservationRestController {
     public List<Object[]> countReservationsByClient() {
         return reservationService.countReservationsByClient();
     }
+
+    // --- Affectation & Désaffectation ---
+
+    @Operation(summary = "Affecter une réservation à un client et un véhicule", description = "Associe une réservation existante à un client et un véhicule")
+    @PutMapping("/affecter/{idReservation}/{idClient}/{idVehicule}")
+    public Reservation affecterReservation(
+            @PathVariable Long idReservation,
+            @PathVariable Long idClient,
+            @PathVariable Long idVehicule) {
+        return reservationService.affecterReservationAClientEtVehicule(idReservation, idClient, idVehicule);
+    }
+
+    @Operation(summary = "Désaffecter une réservation", description = "Supprime les liens client et véhicule d'une réservation")
+    @PutMapping("/desaffecter/{idReservation}")
+    public Reservation desaffecterReservation(@PathVariable Long idReservation) {
+        return reservationService.desaffecterReservation(idReservation);
+    }
 }

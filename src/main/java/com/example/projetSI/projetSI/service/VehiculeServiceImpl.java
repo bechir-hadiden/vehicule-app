@@ -1,14 +1,19 @@
 package com.example.projetSI.projetSI.service;
 
+import com.example.projetSI.projetSI.domain.Agence;
 import com.example.projetSI.projetSI.domain.CategorieVehicule;
+import com.example.projetSI.projetSI.domain.Equipement;
 import com.example.projetSI.projetSI.domain.StatutVehicule;
 import com.example.projetSI.projetSI.domain.Vehicule;
+import com.example.projetSI.projetSI.repository.AgenceRepository;
+import com.example.projetSI.projetSI.repository.EquipementRepository;
 import com.example.projetSI.projetSI.repository.VehiculeRepository;
 import com.example.projetSI.projetSI.service.log.JournalisationService;
 import com.example.projetSI.projetSI.service.strategy.TarificationService;
 import com.example.projetSI.projetSI.service.validator.VehiculeValidator;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -25,6 +30,8 @@ import java.util.List;
 public class VehiculeServiceImpl implements IVehiculeService {
 
     private final VehiculeRepository vehiculeRepository;
+    private final AgenceRepository agenceRepository;
+    private final EquipementRepository equipementRepository;
     private final VehiculeValidator vehiculeValidator;
     private final JournalisationService journalisationService;
     private final TarificationService tarificationService;
@@ -165,5 +172,55 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeRepository.countVehiculesByAgence();
+    }
+
+    // --- Affectation & Désaffectation ---
+
+    @Override
+    @Transactional
+    public Vehicule affecterVehiculeAAgence(Long idVehicule, Long idAgence) {
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new IllegalArgumentException("Véhicule introuvable : " + idVehicule));
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new IllegalArgumentException("Agence introuvable : " + idAgence));
+        vehicule.setAgence(agence);
+        journalisationService.journaliser("Affectation du véhicule " + idVehicule + " à l'agence " + idAgence);
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    @Transactional
+    public Vehicule desaffecterVehiculeDeAgence(Long idVehicule) {
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new IllegalArgumentException("Véhicule introuvable : " + idVehicule));
+        vehicule.setAgence(null);
+        journalisationService.journaliser("Désaffectation du véhicule " + idVehicule + " de son agence");
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    @Transactional
+    public Vehicule affecterEquipementAVehicule(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new IllegalArgumentException("Véhicule introuvable : " + idVehicule));
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new IllegalArgumentException("Équipement introuvable : " + idEquipement));
+        if (!vehicule.getEquipements().contains(equipement)) {
+            vehicule.getEquipements().add(equipement);
+        }
+        journalisationService.journaliser("Affectation de l'équipement " + idEquipement + " au véhicule " + idVehicule);
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    @Transactional
+    public Vehicule desaffecterEquipementDeVehicule(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new IllegalArgumentException("Véhicule introuvable : " + idVehicule));
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new IllegalArgumentException("Équipement introuvable : " + idEquipement));
+        vehicule.getEquipements().remove(equipement);
+        journalisationService.journaliser("Désaffectation de l'équipement " + idEquipement + " du véhicule " + idVehicule);
+        return vehiculeRepository.save(vehicule);
     }
 }

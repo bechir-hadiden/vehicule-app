@@ -9,4 +9,8 @@ public interface IContratService {
     Contrat addContrat(Contrat contrat);
     Contrat modifyContrat(Contrat contrat);
     void removeContrat(Long contratId);
+
+    // Affectation et Désaffectation
+    Contrat affecterContratAReservation(Long idContrat, Long idReservation);
+    Contrat desaffecterContratDeReservation(Long idContrat);
 }

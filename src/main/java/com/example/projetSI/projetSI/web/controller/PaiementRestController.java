@@ -58,4 +58,18 @@ public class PaiementRestController {
             paiementService.removePaiement(targetId);
         }
     }
+
+    // --- Affectation & Désaffectation ---
+
+    @Operation(summary = "Affecter un paiement à un contrat", description = "Associe un paiement existant à un contrat existant")
+    @PutMapping("/affecter-contrat/{idPaiement}/{idContrat}")
+    public Paiement affecterPaiementAContrat(@PathVariable Long idPaiement, @PathVariable Long idContrat) {
+        return paiementService.affecterPaiementAContrat(idPaiement, idContrat);
+    }
+
+    @Operation(summary = "Désaffecter un paiement de son contrat", description = "Supprime le lien entre un paiement et son contrat")
+    @PutMapping("/desaffecter-contrat/{idPaiement}")
+    public Paiement desaffecterPaiementDeContrat(@PathVariable Long idPaiement) {
+        return paiementService.desaffecterPaiementDeContrat(idPaiement);
+    }
 }

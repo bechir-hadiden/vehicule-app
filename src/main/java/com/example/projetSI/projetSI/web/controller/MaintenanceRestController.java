@@ -68,4 +68,18 @@ public class MaintenanceRestController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return maintenanceService.findByDateFinBetween(dateDebut, dateFin);
     }
+
+    // --- Affectation & Désaffectation ---
+
+    @Operation(summary = "Affecter une maintenance à un véhicule", description = "Associe une opération de maintenance à un véhicule")
+    @PutMapping("/affecter-vehicule/{idMaintenance}/{idVehicule}")
+    public Maintenance affecterMaintenanceAVehicule(@PathVariable Long idMaintenance, @PathVariable Long idVehicule) {
+        return maintenanceService.affecterMaintenanceAVehicule(idMaintenance, idVehicule);
+    }
+
+    @Operation(summary = "Désaffecter une maintenance de son véhicule", description = "Supprime le lien entre une maintenance et son véhicule")
+    @PutMapping("/desaffecter-vehicule/{idMaintenance}")
+    public Maintenance desaffecterMaintenanceDeVehicule(@PathVariable Long idMaintenance) {
+        return maintenanceService.desaffecterMaintenanceDeVehicule(idMaintenance);
+    }
 }

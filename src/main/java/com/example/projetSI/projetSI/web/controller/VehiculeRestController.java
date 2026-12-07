@@ -154,4 +154,30 @@ public class VehiculeRestController {
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeService.countVehiculesByAgence();
     }
+
+    // --- Affectation & Désaffectation ---
+
+    @Operation(summary = "Affecter un véhicule à une agence", description = "Associe un véhicule existant à une agence existante")
+    @PutMapping("/affecter-agence/{idVehicule}/{idAgence}")
+    public Vehicule affecterVehiculeAAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return vehiculeService.affecterVehiculeAAgence(idVehicule, idAgence);
+    }
+
+    @Operation(summary = "Désaffecter un véhicule de son agence", description = "Supprime le lien entre un véhicule et son agence")
+    @PutMapping("/desaffecter-agence/{idVehicule}")
+    public Vehicule desaffecterVehiculeDeAgence(@PathVariable Long idVehicule) {
+        return vehiculeService.desaffecterVehiculeDeAgence(idVehicule);
+    }
+
+    @Operation(summary = "Affecter un équipement à un véhicule (ManyToMany)", description = "Ajoute un équipement à la liste des équipements du véhicule")
+    @PutMapping("/affecter-equipement/{idVehicule}/{idEquipement}")
+    public Vehicule affecterEquipementAVehicule(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.affecterEquipementAVehicule(idVehicule, idEquipement);
+    }
+
+    @Operation(summary = "Désaffecter un équipement d'un véhicule (ManyToMany)", description = "Retire un équipement de la liste des équipements du véhicule")
+    @PutMapping("/desaffecter-equipement/{idVehicule}/{idEquipement}")
+    public Vehicule desaffecterEquipementDeVehicule(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.desaffecterEquipementDeVehicule(idVehicule, idEquipement);
+    }
 }

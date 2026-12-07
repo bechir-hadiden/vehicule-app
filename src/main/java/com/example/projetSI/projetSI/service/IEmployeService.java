@@ -9,4 +9,8 @@ public interface IEmployeService {
     Employe addEmploye(Employe employe);
     Employe modifyEmploye(Employe employe);
     void removeEmploye(Long employeId);
+
+    // Affectation et Désaffectation
+    Employe affecterEmployeAAgence(Long idEmploye, Long idAgence);
+    Employe desaffecterEmployeDeAgence(Long idEmploye);
 }
