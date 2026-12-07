@@ -5,6 +5,7 @@ import com.example.projetSI.projetSI.repository.ReservationRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -36,5 +37,25 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public void removeReservation(Long reservationId) {
         reservationRepository.deleteById(reservationId);
+    }
+
+    @Override
+    public List<Reservation> findByDateDebutAfter(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> findByDateFinBefore(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
+    }
+
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
     }
 }

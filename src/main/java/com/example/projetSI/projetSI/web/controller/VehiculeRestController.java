@@ -1,5 +1,6 @@
 package com.example.projetSI.projetSI.web.controller;
 
+import com.example.projetSI.projetSI.domain.CategorieVehicule;
 import com.example.projetSI.projetSI.domain.Vehicule;
 import com.example.projetSI.projetSI.service.IVehiculeService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -7,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "Gestion Véhicules", description = "Gestion des operations CRUD et calculs tarifaires pour les Vehicules")
@@ -55,5 +57,101 @@ public class VehiculeRestController {
             @RequestParam int jours,
             @RequestParam(defaultValue = "standard") String typeTarif) {
         return vehiculeService.calculerTarif(vehiculeId, jours, typeTarif);
+    }
+
+    // --- TP 1 : Recherches dérivées Spring Data JPA ---
+
+    @Operation(summary = "Scénario 1 : Rechercher par marque précise", description = "Rechercher tous les véhicules ayant une marque précise")
+    @GetMapping("/search/marque/{marque}")
+    public List<Vehicule> findByMarque(@PathVariable String marque) {
+        return vehiculeService.findByMarque(marque);
+    }
+
+    @Operation(summary = "Scénario 2 : Rechercher par catégorie", description = "Rechercher tous les véhicules d'une catégorie donnée")
+    @GetMapping("/search/categorie/{categorie}")
+    public List<Vehicule> findByCategorie(@PathVariable CategorieVehicule categorie) {
+        return vehiculeService.findByCategorie(categorie);
+    }
+
+    @Operation(summary = "Scénario 3 : Rechercher les véhicules disponibles", description = "Rechercher les véhicules ayant un statut DISPONIBLE")
+    @GetMapping("/search/disponibles")
+    public List<Vehicule> findVehiculesDisponibles() {
+        return vehiculeService.findVehiculesDisponibles();
+    }
+
+    @Operation(summary = "Scénario 5 : Marque contenant une chaîne", description = "Rechercher les véhicules dont la marque contient une chaîne saisie")
+    @GetMapping("/search/marque-containing")
+    public List<Vehicule> findByMarqueContaining(@RequestParam String marque) {
+        return vehiculeService.findByMarqueContaining(marque);
+    }
+
+    @Operation(summary = "Scénario 6 : Modèle commençant par une chaîne", description = "Rechercher les véhicules dont le modèle commence par une chaîne saisie")
+    @GetMapping("/search/modele-starting-with")
+    public List<Vehicule> findByModeleStartingWith(@RequestParam String prefixe) {
+        return vehiculeService.findByModeleStartingWith(prefixe);
+    }
+
+    @Operation(summary = "Scénario 8 : Tarif supérieur à un seuil (100 DT par défaut)", description = "Rechercher les véhicules dont le tarif est supérieur au montant indiqué")
+    @GetMapping("/search/tarif-superieur")
+    public List<Vehicule> findByTarifGreaterThan(@RequestParam(defaultValue = "100") BigDecimal tarif) {
+        return vehiculeService.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Operation(summary = "Scénario 9 : Tarif inférieur à un seuil (50 DT par défaut)", description = "Rechercher les véhicules dont le tarif est inférieur au montant indiqué")
+    @GetMapping("/search/tarif-inferieur")
+    public List<Vehicule> findByTarifLessThan(@RequestParam(defaultValue = "50") BigDecimal tarif) {
+        return vehiculeService.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Operation(summary = "Scénario 10 : Tarif supérieur ou égal à un seuil (80 DT par défaut)", description = "Rechercher les véhicules dont le tarif est supérieur ou égal au montant indiqué")
+    @GetMapping("/search/tarif-superieur-egal")
+    public List<Vehicule> findByTarifGreaterThanEqual(@RequestParam(defaultValue = "80") BigDecimal tarif) {
+        return vehiculeService.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    @Operation(summary = "Scénario 11 : Marque donnée ET statut DISPONIBLE", description = "Rechercher les véhicules d'une marque donnée et disponibles")
+    @GetMapping("/search/marque-disponible")
+    public List<Vehicule> findByMarqueAndDisponible(@RequestParam String marque) {
+        return vehiculeService.findByMarqueAndStatutDisponible(marque);
+    }
+
+    @Operation(summary = "Scénario 12 : Catégorie SUV OU BERLINE", description = "Rechercher les véhicules appartenant à la catégorie SUV ou BERLINE")
+    @GetMapping("/search/suv-ou-berline")
+    public List<Vehicule> findSuvOuBerline() {
+        return vehiculeService.findVehiculesSuvOuBerline();
+    }
+
+    @Operation(summary = "Scénario 13 : Marque donnée ET tarif inférieur à un seuil (100 DT par défaut)", description = "Rechercher les véhicules d'une marque donnée dont le tarif est inférieur au seuil")
+    @GetMapping("/search/marque-tarif-inferieur")
+    public List<Vehicule> findByMarqueAndTarifInferieur(
+            @RequestParam String marque,
+            @RequestParam(defaultValue = "100") BigDecimal tarif) {
+        return vehiculeService.findByMarqueAndTarifInferieur(marque, tarif);
+    }
+
+    @Operation(summary = "Scénario 17 : Véhicules disponibles triés par tarif croissant", description = "Afficher les véhicules disponibles classés par tarif croissant")
+    @GetMapping("/search/disponibles-tri-croissant")
+    public List<Vehicule> findDisponiblesOrderByTarifAsc() {
+        return vehiculeService.findVehiculesDisponiblesOrderByTarifAsc();
+    }
+
+    @Operation(summary = "Scénario 18 : Tous les véhicules triés par tarif décroissant", description = "Afficher les véhicules classés par tarif décroissant")
+    @GetMapping("/search/tri-decroissant")
+    public List<Vehicule> findAllOrderByTarifDesc() {
+        return vehiculeService.findAllOrderByTarifDesc();
+    }
+
+    // --- TP 2 : Requêtes JPQL ---
+
+    @Operation(summary = "TP2 : Véhicules d'une agence", description = "Afficher les véhicules appartenant à une agence donnée (JPQL)")
+    @GetMapping("/by-agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @Operation(summary = "TP2 : Compter les véhicules par agence", description = "Compter le nombre de véhicules de chaque agence (JPQL)")
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
     }
 }

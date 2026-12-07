@@ -9,4 +9,8 @@ public interface IAgenceService {
     Agence addAgence(Agence agence);
     Agence modifyAgence(Agence agence);
     void removeAgence(Long agenceId);
+
+    // TP 1
+    List<Agence> findByVille(String ville);
+    List<Agence> findByNomEndingWith(String suffixe);
 }

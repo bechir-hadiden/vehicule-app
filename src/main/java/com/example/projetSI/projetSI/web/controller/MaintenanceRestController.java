@@ -5,8 +5,10 @@ import com.example.projetSI.projetSI.service.IMaintenanceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Gestion Maintenances", description = "Gestion des operations CRUD pour l'entite Maintenance")
@@ -57,5 +59,13 @@ public class MaintenanceRestController {
         if (targetId != null) {
             maintenanceService.removeMaintenance(targetId);
         }
+    }
+
+    @Operation(summary = "Scénario 16 : Maintenances dont la dateFin est entre deux dates", description = "Rechercher les maintenances dont la date de fin est comprise entre dateDebut et dateFin (YYYY-MM-DD)")
+    @GetMapping("/search/fin-entre")
+    public List<Maintenance> findByDateFinBetween(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return maintenanceService.findByDateFinBetween(dateDebut, dateFin);
     }
 }

@@ -37,4 +37,14 @@ public class AgenceServiceImpl implements IAgenceService {
     public void removeAgence(Long agenceId) {
         agenceRepository.deleteById(agenceId);
     }
+
+    @Override
+    public List<Agence> findByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> findByNomEndingWith(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
+    }
 }

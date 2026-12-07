@@ -1,5 +1,7 @@
 package com.example.projetSI.projetSI.service;
 
+import com.example.projetSI.projetSI.domain.CategorieVehicule;
+import com.example.projetSI.projetSI.domain.StatutVehicule;
 import com.example.projetSI.projetSI.domain.Vehicule;
 import com.example.projetSI.projetSI.repository.VehiculeRepository;
 import com.example.projetSI.projetSI.service.log.JournalisationService;
@@ -8,6 +10,7 @@ import com.example.projetSI.projetSI.service.validator.VehiculeValidator;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -83,5 +86,84 @@ public class VehiculeServiceImpl implements IVehiculeService {
         }
         double tarif = v.getTarifJournalier() != null ? v.getTarifJournalier().doubleValue() : 0.0;
         return tarificationService.calculer(typeTarif, tarif, nombreJours);
+    }
+
+    // --- TP 1 : Méthodes dérivées Spring Data JPA ---
+
+    @Override
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> findByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> findVehiculesDisponibles() {
+        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueContaining(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    @Override
+    public List<Vehicule> findByModeleStartingWith(String modele) {
+        return vehiculeRepository.findByModeleStartingWith(modele);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueAndStatutDisponible(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> findVehiculesSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueAndTarifInferieur(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    @Override
+    public List<Vehicule> findVehiculesDisponiblesOrderByTarifAsc() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> findAllOrderByTarifDesc() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
+
+    // --- TP 2 : Requêtes JPQL ---
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
     }
 }

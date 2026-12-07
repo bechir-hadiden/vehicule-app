@@ -58,4 +58,16 @@ public class AgenceRestController {
             agenceService.removeAgence(targetId);
         }
     }
+
+    @Operation(summary = "Scénario 4 : Agences par ville", description = "Rechercher les agences situées dans une ville donnée")
+    @GetMapping("/search/ville/{ville}")
+    public List<Agence> findByVille(@PathVariable String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    @Operation(summary = "Scénario 7 : Agences dont le nom se termine par un suffixe", description = "Rechercher les agences dont le nom se termine par une chaîne saisie")
+    @GetMapping("/search/nom-ending-with")
+    public List<Agence> findByNomEndingWith(@RequestParam String suffixe) {
+        return agenceService.findByNomEndingWith(suffixe);
+    }
 }

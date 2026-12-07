@@ -5,6 +5,7 @@ import com.example.projetSI.projetSI.repository.MaintenanceRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -36,5 +37,10 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public void removeMaintenance(Long maintenanceId) {
         maintenanceRepository.deleteById(maintenanceId);
+    }
+
+    @Override
+    public List<Maintenance> findByDateFinBetween(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

@@ -5,8 +5,10 @@ import com.example.projetSI.projetSI.service.IReservationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Gestion Réservations", description = "Gestion des operations CRUD pour l'entite Reservation")
@@ -57,5 +59,35 @@ public class ReservationRestController {
         if (targetId != null) {
             reservationService.removeReservation(targetId);
         }
+    }
+
+    // --- TP 1 - Partie V : Dates ---
+
+    @Operation(summary = "Scénario 14 : Réservations avec dateDebut après une date", description = "Rechercher les réservations dont la date de début est postérieure à une date donnée (YYYY-MM-DD)")
+    @GetMapping("/search/debut-apres")
+    public List<Reservation> findByDateDebutAfter(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateDebutAfter(date);
+    }
+
+    @Operation(summary = "Scénario 15 : Réservations avec dateFin avant une date", description = "Rechercher les réservations dont la date de fin est antérieure à une date donnée (YYYY-MM-DD)")
+    @GetMapping("/search/fin-avant")
+    public List<Reservation> findByDateFinBefore(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateFinBefore(date);
+    }
+
+    // --- TP 2 : Requêtes JPQL ---
+
+    @Operation(summary = "TP2 : Réservations d'un client", description = "Afficher les réservations effectuées par un client donné (JPQL)")
+    @GetMapping("/by-client/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    @Operation(summary = "TP2 : Compter les réservations par client", description = "Compter le nombre de réservations effectuées par chaque client (JPQL)")
+    @GetMapping("/count-by-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
     }
 }
