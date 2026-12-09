@@ -32,17 +32,14 @@ public class Reservation implements Serializable {
     @Column(nullable = false, length = 20)
     private StatutReservation statut;
 
-    // Many Reservations -> One Client
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_client")
     private Client client;
 
-    // Many Reservations -> One Vehicule
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_vehicule")
     private Vehicule vehicule;
 
-    // One Reservation <-> One Contrat
     @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL)
     @JsonIgnore
     private Contrat contrat;

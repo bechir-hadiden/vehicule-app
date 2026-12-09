@@ -30,12 +30,10 @@ public class Contrat implements Serializable {
 
     private Boolean valide;
 
-    // One Contrat <-> One Reservation (Owning side)
     @OneToOne
     @JoinColumn(name = "id_reservation", unique = true)
     private Reservation reservation;
 
-    // One Contrat -> Many Paiements
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Paiement> paiements = new ArrayList<>();

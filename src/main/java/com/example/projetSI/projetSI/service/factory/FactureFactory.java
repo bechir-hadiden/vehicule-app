@@ -4,10 +4,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
-/**
- * GoF Factory Pattern :
- * Centralise l'instanciation et la selection du type de document Facture (PDF ou Excel).
- */
 @Component
 public class FactureFactory {
 

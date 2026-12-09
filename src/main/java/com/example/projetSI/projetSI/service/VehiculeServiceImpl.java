@@ -18,13 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Application de SRP et DIP :
- * - VehiculeRepository (DIP) : abstraction injectee par Spring (pas de creation directe de persistance)
- * - VehiculeValidator (SRP) : validation des regles metier deleguee
- * - JournalisationService (SRP + DIP) : journalisation applicative deleguee
- * - TarificationService (Strategy + OCP) : calcul tarifaire extensible sans modifier cette classe
- */
 @Service
 @AllArgsConstructor
 public class VehiculeServiceImpl implements IVehiculeService {
@@ -66,13 +59,11 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     public Vehicule ajouter(Vehicule vehicule) {
-        // 1. Delegation de la validation (SRP)
+
         vehiculeValidator.valider(vehicule);
 
-        // 2. Delegation de la journalisation (SRP)
         journalisationService.journaliser("Ajout du véhicule : " + vehicule.getImmatriculation() + " (" + vehicule.getMarque() + " " + vehicule.getModele() + ")");
 
-        // 3. Persistance deleguee au repository (DIP)
         return vehiculeRepository.save(vehicule);
     }
 
@@ -94,8 +85,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
         double tarif = v.getTarifJournalier() != null ? v.getTarifJournalier().doubleValue() : 0.0;
         return tarificationService.calculer(typeTarif, tarif, nombreJours);
     }
-
-    // --- TP 1 : Méthodes dérivées Spring Data JPA ---
 
     @Override
     public List<Vehicule> findByMarque(String marque) {
@@ -162,8 +151,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 
-    // --- TP 2 : Requêtes JPQL ---
-
     @Override
     public List<Vehicule> getVehiculesByAgence(Long idAgence) {
         return vehiculeRepository.getVehiculesByAgence(idAgence);
@@ -173,8 +160,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeRepository.countVehiculesByAgence();
     }
-
-    // --- Affectation & Désaffectation ---
 
     @Override
     @Transactional

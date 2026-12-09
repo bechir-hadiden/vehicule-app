@@ -29,7 +29,6 @@ public class Maintenance implements Serializable {
     @Column(length = 500)
     private String description;
 
-    // Many Maintenances -> One Vehicule
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_vehicule")
     private Vehicule vehicule;

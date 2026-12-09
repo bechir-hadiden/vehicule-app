@@ -35,12 +35,10 @@ public class Agence implements Serializable {
     @Column(length = 20)
     private String telephone;
 
-    // One Agence -> Many Vehicules
     @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Vehicule> vehicules = new ArrayList<>();
 
-    // One Agence -> Many Employes
     @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Employe> employes = new ArrayList<>();

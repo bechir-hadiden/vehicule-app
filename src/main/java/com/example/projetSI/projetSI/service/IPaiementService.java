@@ -10,7 +10,6 @@ public interface IPaiementService {
     Paiement modifyPaiement(Paiement paiement);
     void removePaiement(Long paiementId);
 
-    // Affectation et Désaffectation
     Paiement affecterPaiementAContrat(Long idPaiement, Long idContrat);
     Paiement desaffecterPaiementDeContrat(Long idPaiement);
 }

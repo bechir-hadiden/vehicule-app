@@ -16,11 +16,9 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     List<Reservation> findByVehicule_IdVehicule(Long idVehicule);
     List<Reservation> findByStatut(StatutReservation statut);
 
-    // TP 1 - Partie V : Dates, valeurs nulles et booléens
     List<Reservation> findByDateDebutAfter(LocalDate date);
     List<Reservation> findByDateFinBefore(LocalDate date);
 
-    // TP 2 - Requêtes JPQL
     @Query("SELECT r FROM Reservation r WHERE r.client.idClient = :idClient")
     List<Reservation> getReservationsByClient(@Param("idClient") Long idClient);
 

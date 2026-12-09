@@ -5,10 +5,6 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
-/**
- * SRP (Single Responsibility Principle) :
- * Cette classe a l'unique responsabilite de valider les regles metier liees a un Vehicule.
- */
 @Component
 public class VehiculeValidator {
 

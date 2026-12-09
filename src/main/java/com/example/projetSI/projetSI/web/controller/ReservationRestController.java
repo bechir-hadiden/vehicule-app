@@ -61,8 +61,6 @@ public class ReservationRestController {
         }
     }
 
-    // --- TP 1 - Partie V : Dates ---
-
     @Operation(summary = "Scénario 14 : Réservations avec dateDebut après une date", description = "Rechercher les réservations dont la date de début est postérieure à une date donnée (YYYY-MM-DD)")
     @GetMapping("/search/debut-apres")
     public List<Reservation> findByDateDebutAfter(
@@ -77,8 +75,6 @@ public class ReservationRestController {
         return reservationService.findByDateFinBefore(date);
     }
 
-    // --- TP 2 : Requêtes JPQL ---
-
     @Operation(summary = "TP2 : Réservations d'un client", description = "Afficher les réservations effectuées par un client donné (JPQL)")
     @GetMapping("/by-client/{idClient}")
     public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
@@ -90,8 +86,6 @@ public class ReservationRestController {
     public List<Object[]> countReservationsByClient() {
         return reservationService.countReservationsByClient();
     }
-
-    // --- Affectation & Désaffectation ---
 
     @Operation(summary = "Affecter une réservation à un client et un véhicule", description = "Associe une réservation existante à un client et un véhicule")
     @PutMapping("/affecter/{idReservation}/{idClient}/{idVehicule}")

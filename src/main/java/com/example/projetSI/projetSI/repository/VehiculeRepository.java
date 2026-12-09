@@ -15,31 +15,25 @@ import java.util.List;
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByImmatriculation(String immatriculation);
 
-    // TP 1 - Partie I : Recherches simples
     List<Vehicule> findByMarque(String marque);
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
     List<Vehicule> findByStatut(StatutVehicule statut);
     List<Vehicule> findByAgence_IdAgence(Long idAgence);
 
-    // TP 1 - Partie II : Recherches partielles
     List<Vehicule> findByMarqueContaining(String marque);
     List<Vehicule> findByModeleStartingWith(String modele);
 
-    // TP 1 - Partie III : Comparaisons numériques
     List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif);
     List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif);
     List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
 
-    // TP 1 - Partie IV : Combinaison de plusieurs critères
     List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
     List<Vehicule> findByCategorieOrCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2);
     List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
 
-    // TP 1 - Partie VI : Tri des résultats
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
 
-    // TP 2 - Requêtes JPQL
     @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
     List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 

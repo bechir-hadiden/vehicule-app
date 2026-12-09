@@ -69,8 +69,6 @@ public class MaintenanceRestController {
         return maintenanceService.findByDateFinBetween(dateDebut, dateFin);
     }
 
-    // --- Affectation & Désaffectation ---
-
     @Operation(summary = "Affecter une maintenance à un véhicule", description = "Associe une opération de maintenance à un véhicule")
     @PutMapping("/affecter-vehicule/{idMaintenance}/{idVehicule}")
     public Maintenance affecterMaintenanceAVehicule(@PathVariable Long idMaintenance, @PathVariable Long idVehicule) {

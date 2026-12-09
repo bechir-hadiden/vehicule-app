@@ -14,14 +14,11 @@ public interface IVehiculeService {
     Vehicule modifyVehicule(Vehicule vehicule);
     void removeVehicule(Long vehiculeId);
 
-    // Methode refactorisee appliquant SRP et DIP
     Vehicule ajouter(Vehicule vehicule);
 
-    // Methode utilisant le patron GoF Strategy et OCP
     double calculerTarif(Vehicule vehicule, int nombreJours);
     double calculerTarif(Long vehiculeId, int nombreJours, String typeTarif);
 
-    // TP 1 - Recherches simples, partielles, numériques, combinées et tri
     List<Vehicule> findByMarque(String marque);
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
     List<Vehicule> findVehiculesDisponibles();
@@ -36,11 +33,9 @@ public interface IVehiculeService {
     List<Vehicule> findVehiculesDisponiblesOrderByTarifAsc();
     List<Vehicule> findAllOrderByTarifDesc();
 
-    // TP 2 - Requêtes JPQL
     List<Vehicule> getVehiculesByAgence(Long idAgence);
     List<Object[]> countVehiculesByAgence();
 
-    // Affectation et Désaffectation
     Vehicule affecterVehiculeAAgence(Long idVehicule, Long idAgence);
     Vehicule desaffecterVehiculeDeAgence(Long idVehicule);
     Vehicule affecterEquipementAVehicule(Long idVehicule, Long idEquipement);

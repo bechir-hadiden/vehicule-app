@@ -6,11 +6,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Service de calcul tarifaire utilisant le patron Strategy et le principe OCP.
- * Grace a l'injection de Map<String, StrategieTarification>, aucune modification
- * de cette classe n'est requise lorsqu'une nouvelle politique de prix est ajoutee.
- */
 @Service
 public class TarificationService {
 

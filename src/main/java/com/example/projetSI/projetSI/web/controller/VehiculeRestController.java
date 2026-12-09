@@ -59,8 +59,6 @@ public class VehiculeRestController {
         return vehiculeService.calculerTarif(vehiculeId, jours, typeTarif);
     }
 
-    // --- TP 1 : Recherches dérivées Spring Data JPA ---
-
     @Operation(summary = "Scénario 1 : Rechercher par marque précise", description = "Rechercher tous les véhicules ayant une marque précise")
     @GetMapping("/search/marque/{marque}")
     public List<Vehicule> findByMarque(@PathVariable String marque) {
@@ -141,8 +139,6 @@ public class VehiculeRestController {
         return vehiculeService.findAllOrderByTarifDesc();
     }
 
-    // --- TP 2 : Requêtes JPQL ---
-
     @Operation(summary = "TP2 : Véhicules d'une agence", description = "Afficher les véhicules appartenant à une agence donnée (JPQL)")
     @GetMapping("/by-agence/{idAgence}")
     public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
@@ -154,8 +150,6 @@ public class VehiculeRestController {
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeService.countVehiculesByAgence();
     }
-
-    // --- Affectation & Désaffectation ---
 
     @Operation(summary = "Affecter un véhicule à une agence", description = "Associe un véhicule existant à une agence existante")
     @PutMapping("/affecter-agence/{idVehicule}/{idAgence}")

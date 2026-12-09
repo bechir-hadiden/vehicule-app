@@ -44,12 +44,10 @@ public class Vehicule implements Serializable {
     @Column(nullable = false, length = 20)
     private StatutVehicule statut;
 
-    // Many Vehicules -> One Agence
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_agence")
     private Agence agence;
 
-    // Many Vehicules <-> Many Equipements
     @ManyToMany
     @JoinTable(
             name = "vehicule_equipement",
@@ -58,12 +56,10 @@ public class Vehicule implements Serializable {
     )
     private List<Equipement> equipements = new ArrayList<>();
 
-    // One Vehicule -> Many Reservations
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Reservation> reservations = new ArrayList<>();
 
-    // One Vehicule -> Many Maintenances
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Maintenance> maintenances = new ArrayList<>();

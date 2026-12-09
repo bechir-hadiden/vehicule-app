@@ -31,7 +31,6 @@ public class Paiement implements Serializable {
     @Column(nullable = false, length = 20)
     private ModePaiement modePaiement;
 
-    // Many Paiements -> One Contrat
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_contrat")
     private Contrat contrat;

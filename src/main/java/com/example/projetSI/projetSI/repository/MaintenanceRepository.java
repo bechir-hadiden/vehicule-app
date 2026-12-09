@@ -11,6 +11,5 @@ import java.util.List;
 public interface MaintenanceRepository extends JpaRepository<Maintenance, Long> {
     List<Maintenance> findByVehicule_IdVehicule(Long idVehicule);
 
-    // TP 1 - Partie V : Dates, valeurs nulles et booléens
     List<Maintenance> findByDateFinBetween(LocalDate dateDebut, LocalDate dateFin);
 }

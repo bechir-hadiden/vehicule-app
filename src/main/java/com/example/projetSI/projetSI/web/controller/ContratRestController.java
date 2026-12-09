@@ -59,8 +59,6 @@ public class ContratRestController {
         }
     }
 
-    // --- Affectation & Désaffectation ---
-
     @Operation(summary = "Affecter un contrat à une réservation (OneToOne)", description = "Associe un contrat existant à une réservation existante")
     @PutMapping("/affecter-reservation/{idContrat}/{idReservation}")
     public Contrat affecterContratAReservation(@PathVariable Long idContrat, @PathVariable Long idReservation) {

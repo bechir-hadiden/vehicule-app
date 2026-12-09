@@ -12,10 +12,8 @@ public interface IMaintenanceService {
     Maintenance modifyMaintenance(Maintenance maintenance);
     void removeMaintenance(Long maintenanceId);
 
-    // TP 1 - Partie V
     List<Maintenance> findByDateFinBetween(LocalDate dateDebut, LocalDate dateFin);
 
-    // Affectation et Désaffectation
     Maintenance affecterMaintenanceAVehicule(Long idMaintenance, Long idVehicule);
     Maintenance desaffecterMaintenanceDeVehicule(Long idMaintenance);
 }

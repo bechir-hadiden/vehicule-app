@@ -59,8 +59,6 @@ public class PaiementRestController {
         }
     }
 
-    // --- Affectation & Désaffectation ---
-
     @Operation(summary = "Affecter un paiement à un contrat", description = "Associe un paiement existant à un contrat existant")
     @PutMapping("/affecter-contrat/{idPaiement}/{idContrat}")
     public Paiement affecterPaiementAContrat(@PathVariable Long idPaiement, @PathVariable Long idContrat) {

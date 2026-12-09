@@ -59,8 +59,6 @@ public class EmployeRestController {
         }
     }
 
-    // --- Affectation & Désaffectation ---
-
     @Operation(summary = "Affecter un employé à une agence", description = "Associe un employé existant à une agence existante")
     @PutMapping("/affecter-agence/{idEmploye}/{idAgence}")
     public Employe affecterEmployeAAgence(@PathVariable Long idEmploye, @PathVariable Long idAgence) {

@@ -30,7 +30,6 @@ public class Employe implements Serializable {
     @Column(nullable = false, length = 20)
     private RoleEmploye role;
 
-    // Many Employes -> One Agence
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_agence")
     private Agence agence;
